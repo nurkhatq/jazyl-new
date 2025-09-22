@@ -1,0 +1,281 @@
+{
+  "nav": {
+    "home": "Главная",
+    "services": "Услуги",
+    "masters": "Мастера",
+    "about": "О нас",
+    "contact": "Контакты",
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "profile": "Профиль",
+    "dashboard": "Панель управления"
+  },
+  "common": {
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "add": "Добавить",
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "sort": "Сортировка",
+    "actions": "Действия",
+    "yes": "Да",
+    "no": "Нет",
+    "confirm": "Подтвердить",
+    "back": "Назад",
+    "next": "Далее",
+    "previous": "Назад",
+    "close": "Закрыть",
+    "currency": "₸",
+    "minutes": "минут",
+    "hours": "часов",
+    "days": "дней",
+    "from": "от",
+    "to": "до",
+    "all": "Все",
+    "none": "Ничего",
+    "select": "Выбрать",
+    "required": "Обязательно",
+    "optional": "Опционально"
+  },
+  "booking": {
+    "title": "Запись",
+    "selectService": "Выберите услугу",
+    "selectMaster": "Выберите мастера",
+    "selectDate": "Выберите дату",
+    "selectTime": "Выберите время",
+    "myBookings": "Мои записи",
+    "newBooking": "Новая запись",
+    "confirmBooking": "Подтвердить запись",
+    "cancelBooking": "Отменить запись",
+    "rescheduleBooking": "Перенести запись",
+    "bookingDetails": "Детали записи",
+    "bookingConfirmed": "Запись подтверждена",
+    "bookingCancelled": "Запись отменена",
+    "services": "Услуги",
+    "masters": "Мастера",
+    "calendar": "Календарь",
+    "selected": "Выбрано",
+    "service": "Услуга",
+    "master": "Мастер",
+    "date": "Дата",
+    "time": "Время",
+    "duration": "Длительность",
+    "price": "Цена",
+    "availableSlots": "Доступное время",
+    "noSlotsAvailable": "Нет доступного времени",
+    "filters": {
+      "date": "По дате",
+      "master": "По мастеру",
+      "service": "По услуге",
+      "price": "По цене"
+    },
+    "status": {
+      "pending": "В ожидании",
+      "confirmed": "Подтверждено",
+      "completed": "Завершено",
+      "cancelled": "Отменено",
+      "no_show": "Не явился"
+    }
+  },
+  "auth": {
+    "login": "Вход в систему",
+    "register": "Регистрация",
+    "email": "Email",
+    "phone": "Телефон",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "forgotPassword": "Забыли пароль?",
+    "resetPassword": "Восстановить пароль",
+    "rememberMe": "Запомнить меня",
+    "loginSuccess": "Успешный вход",
+    "loginError": "Ошибка входа",
+    "registerSuccess": "Успешная регистрация",
+    "registerError": "Ошибка регистрации",
+    "logoutSuccess": "Вы вышли из системы",
+    "invalidCredentials": "Неверный email или пароль",
+    "accountCreated": "Аккаунт создан",
+    "emailAlreadyExists": "Email уже зарегистрирован",
+    "weakPassword": "Слишком слабый пароль",
+    "passwordsDontMatch": "Пароли не совпадают"
+  },
+  "owner": {
+    "dashboard": {
+      "title": "Панель владельца",
+      "overview": "Обзор",
+      "todayBookings": "Записи на сегодня",
+      "weekRevenue": "Выручка за неделю",
+      "totalClients": "Всего клиентов",
+      "activeMasters": "Активных мастеров"
+    },
+    "tabs": {
+      "masters": "Мастера",
+      "services": "Услуги",
+      "bookings": "Записи",
+      "permissions": "Разрешения",
+      "discounts": "Скидки",
+      "clients": "Клиенты",
+      "analytics": "Аналитика",
+      "theme": "Оформление"
+    },
+    "masters": {
+      "title": "Управление мастерами",
+      "addMaster": "Добавить мастера",
+      "editMaster": "Редактировать мастера",
+      "deleteMaster": "Удалить мастера",
+      "assignServices": "Назначить услуги",
+      "permissions": "Разрешения",
+      "schedule": "Расписание",
+      "commission": "Комиссия",
+      "visibility": "Видимость",
+      "active": "Активен",
+      "inactive": "Неактивен",
+      "totalMasters": "Всего мастеров",
+      "servicesAssigned": "Назначенные услуги"
+    },
+    "permissions": {
+      "title": "Управление разрешениями",
+      "requests": "Запросы",
+      "granted": "Предоставлено",
+      "pending": "В ожидании",
+      "rejected": "Отклонено",
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "revoke": "Отозвать",
+      "requestedBy": "Запросил",
+      "requestDate": "Дата запроса",
+      "reason": "Причина",
+      "reviewNotes": "Примечания"
+    },
+    "services": {
+      "title": "Управление услугами",
+      "addService": "Добавить услугу",
+      "editService": "Редактировать услугу",
+      "deleteService": "Удалить услугу",
+      "categories": "Категории",
+      "basePrice": "Базовая цена",
+      "duration": "Длительность",
+      "bufferTime": "Время между записями"
+    },
+    "discounts": {
+      "title": "Скидки",
+      "addDiscount": "Добавить скидку",
+      "code": "Промокод",
+      "type": "Тип",
+      "value": "Значение",
+      "validFrom": "Действует с",
+      "validUntil": "Действует до",
+      "usageLimit": "Лимит использований",
+      "usageCount": "Использовано",
+      "percentage": "Процент",
+      "fixed": "Фиксированная сумма"
+    },
+    "theme": {
+      "title": "Настройка оформления",
+      "colors": "Цвета",
+      "primaryColor": "Основной цвет",
+      "secondaryColor": "Дополнительный цвет",
+      "accentColor": "Акцентный цвет",
+      "layout": "Макет",
+      "fonts": "Шрифты",
+      "preview": "Предпросмотр",
+      "reset": "Сбросить",
+      "customCSS": "Пользовательский CSS"
+    }
+  },
+  "master": {
+    "dashboard": {
+      "title": "Панель мастера",
+      "todaySchedule": "Расписание на сегодня",
+      "upcomingBookings": "Предстоящие записи",
+      "completedToday": "Выполнено сегодня",
+      "earnings": "Заработок"
+    },
+    "profile": {
+      "title": "Мой профиль",
+      "bio": "О себе",
+      "experience": "Опыт",
+      "specialization": "Специализация",
+      "portfolio": "Портфолио",
+      "instagram": "Instagram",
+      "rating": "Рейтинг"
+    },
+    "services": {
+      "title": "Мои услуги",
+      "assigned": "Назначенные",
+      "customPrice": "Своя цена",
+      "customDuration": "Своя длительность",
+      "requestService": "Запросить услугу"
+    },
+    "schedule": {
+      "title": "График работы",
+      "workingHours": "Рабочие часы",
+      "breaks": "Перерывы",
+      "availability": "Доступность",
+      "vacation": "Отпуск",
+      "dayOff": "Выходной"
+    },
+    "permissions": {
+      "title": "Разрешения",
+      "current": "Текущие разрешения",
+      "request": "Запросить разрешение",
+      "requestReason": "Причина запроса",
+      "status": "Статус"
+    },
+    "bookings": {
+      "title": "Мои записи",
+      "upcoming": "Предстоящие",
+      "history": "История",
+      "clientInfo": "Информация о клиенте",
+      "notes": "Заметки",
+      "addNote": "Добавить заметку"
+    }
+  },
+  "client": {
+    "profile": {
+      "title": "Мой профиль",
+      "personalInfo": "Личная информация",
+      "dateOfBirth": "Дата рождения",
+      "gender": "Пол",
+      "preferences": "Предпочтения",
+      "loyaltyPoints": "Бонусные баллы"
+    },
+    "bookings": {
+      "title": "Мои записи",
+      "upcoming": "Предстоящие",
+      "history": "Прошедшие",
+      "cancelled": "Отмененные",
+      "rebook": "Записаться снова",
+      "leaveReview": "Оставить отзыв"
+    }
+  },
+  "validation": {
+    "required": "Это поле обязательно",
+    "email": "Введите корректный email",
+    "phone": "Введите корректный номер телефона",
+    "minLength": "Минимум {{min}} символов",
+    "maxLength": "Максимум {{max}} символов",
+    "passwordMatch": "Пароли не совпадают",
+    "invalidDate": "Некорректная дата",
+    "pastDate": "Нельзя выбрать прошедшую дату",
+    "futureDate": "Слишком далекая дата",
+    "invalidTime": "Некорректное время"
+  },
+  "notifications": {
+    "bookingConfirmed": "Ваша запись подтверждена",
+    "bookingCancelled": "Запись отменена",
+    "bookingRescheduled": "Время записи изменено",
+    "reminderTitle": "Напоминание о записи",
+    "reminderBody": "У вас завтра запись на {{service}} в {{time}}",
+    "newBooking": "Новая запись",
+    "permissionGranted": "Разрешение предоставлено",
+    "permissionDenied": "В разрешении отказано"
+  }
+}

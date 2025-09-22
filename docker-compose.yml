@@ -1,0 +1,313 @@
+version: '3.9'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: jazyl-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seeds:/docker-entrypoint-initdb.d/seeds
+    ports:
+      - "5432:5432"
+    networks:
+      - jazyl-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: jazyl-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+    networks:
+      - jazyl-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: jazyl-api-gateway
+    environment:
+      - PORT=${GATEWAY_PORT}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - REDIS_URL=${REDIS_URL}
+      - RATE_LIMIT_PER_MINUTE=${RATE_LIMIT_PER_MINUTE}
+      - AUTH_GRPC_HOST=auth-service:${AUTH_GRPC_PORT}
+      - MASTER_GRPC_HOST=master-service:${MASTER_GRPC_PORT}
+      - BOOKING_GRPC_HOST=booking-service:${BOOKING_GRPC_PORT}
+    ports:
+      - "${GATEWAY_PORT}:${GATEWAY_PORT}"
+    depends_on:
+      - redis
+      - auth-service
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    container_name: jazyl-auth-service
+    environment:
+      - HTTP_PORT=${AUTH_SERVICE_PORT}
+      - GRPC_PORT=${AUTH_GRPC_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${AUTH_SERVICE_PORT}:${AUTH_SERVICE_PORT}"
+      - "${AUTH_GRPC_PORT}:${AUTH_GRPC_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Booking Service
+  booking-service:
+    build:
+      context: ./services/booking-service
+      dockerfile: Dockerfile
+    container_name: jazyl-booking-service
+    environment:
+      - HTTP_PORT=${BOOKING_SERVICE_PORT}
+      - GRPC_PORT=${BOOKING_GRPC_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - MASTER_GRPC_HOST=master-service:${MASTER_GRPC_PORT}
+    ports:
+      - "${BOOKING_SERVICE_PORT}:${BOOKING_SERVICE_PORT}"
+      - "${BOOKING_GRPC_PORT}:${BOOKING_GRPC_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Tenant Service
+  tenant-service:
+    build:
+      context: ./services/tenant-service
+      dockerfile: Dockerfile
+    container_name: jazyl-tenant-service
+    environment:
+      - PORT=${TENANT_SERVICE_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${TENANT_SERVICE_PORT}:${TENANT_SERVICE_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # User Service
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    container_name: jazyl-user-service
+    environment:
+      - PORT=${USER_SERVICE_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Master Service
+  master-service:
+    build:
+      context: ./services/master-service
+      dockerfile: Dockerfile
+    container_name: jazyl-master-service
+    environment:
+      - HTTP_PORT=${MASTER_SERVICE_PORT}
+      - GRPC_PORT=${MASTER_GRPC_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - AUTH_GRPC_HOST=auth-service:${AUTH_GRPC_PORT}
+    ports:
+      - "${MASTER_SERVICE_PORT}:${MASTER_SERVICE_PORT}"
+      - "${MASTER_GRPC_PORT}:${MASTER_GRPC_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Service Catalog
+  service-catalog:
+    build:
+      context: ./services/service-catalog
+      dockerfile: Dockerfile
+    container_name: jazyl-service-catalog
+    environment:
+      - HTTP_PORT=${SERVICE_CATALOG_PORT}
+      - GRPC_PORT=${SERVICE_GRPC_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${SERVICE_CATALOG_PORT}:${SERVICE_CATALOG_PORT}"
+      - "${SERVICE_GRPC_PORT}:${SERVICE_GRPC_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Discount Service
+  discount-service:
+    build:
+      context: ./services/discount-service
+      dockerfile: Dockerfile
+    container_name: jazyl-discount-service
+    environment:
+      - PORT=${DISCOUNT_SERVICE_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${DISCOUNT_SERVICE_PORT}:${DISCOUNT_SERVICE_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Customization Service
+  customization-service:
+    build:
+      context: ./services/customization-service
+      dockerfile: Dockerfile
+    container_name: jazyl-customization-service
+    environment:
+      - PORT=${CUSTOMIZATION_SERVICE_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${CUSTOMIZATION_SERVICE_PORT}:${CUSTOMIZATION_SERVICE_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Notification Service
+  notification-service:
+    build:
+      context: ./services/notification-service
+      dockerfile: Dockerfile
+    container_name: jazyl-notification-service
+    environment:
+      - PORT=${NOTIFICATION_SERVICE_PORT}
+      - REDIS_URL=${REDIS_URL}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USERNAME=${SMTP_USERNAME}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM_EMAIL=${SMTP_FROM_EMAIL}
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT}:${NOTIFICATION_SERVICE_PORT}"
+    depends_on:
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Analytics Service
+  analytics-service:
+    build:
+      context: ./services/analytics-service
+      dockerfile: Dockerfile
+    container_name: jazyl-analytics-service
+    environment:
+      - PORT=${ANALYTICS_SERVICE_PORT}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "${ANALYTICS_SERVICE_PORT}:${ANALYTICS_SERVICE_PORT}"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: jazyl-frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://api-gateway:${GATEWAY_PORT}
+      - NEXT_PUBLIC_DOMAIN=${DOMAIN}
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    depends_on:
+      - api-gateway
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+  # Nginx
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: jazyl-nginx
+    environment:
+      - DOMAIN=${DOMAIN}
+      - SSL_CERT_PATH=${SSL_CERT_PATH}
+      - SSL_KEY_PATH=${SSL_KEY_PATH}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - api-gateway
+    networks:
+      - jazyl-network
+    restart: unless-stopped
+
+networks:
+  jazyl-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:

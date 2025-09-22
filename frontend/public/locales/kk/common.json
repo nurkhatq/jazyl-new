@@ -1,0 +1,281 @@
+{
+  "nav": {
+    "home": "Басты бет",
+    "services": "Қызметтер",
+    "masters": "Мамандар",
+    "about": "Біз туралы",
+    "contact": "Байланыс",
+    "login": "Кіру",
+    "register": "Тіркелу",
+    "logout": "Шығу",
+    "profile": "Профиль",
+    "dashboard": "Басқару панелі"
+  },
+  "common": {
+    "loading": "Жүктелуде...",
+    "error": "Қате",
+    "success": "Сәтті",
+    "save": "Сақтау",
+    "cancel": "Болдырмау",
+    "delete": "Жою",
+    "edit": "Өзгерту",
+    "add": "Қосу",
+    "search": "Іздеу",
+    "filter": "Сүзгі",
+    "sort": "Сұрыптау",
+    "actions": "Әрекеттер",
+    "yes": "Иә",
+    "no": "Жоқ",
+    "confirm": "Растау",
+    "back": "Артқа",
+    "next": "Келесі",
+    "previous": "Алдыңғы",
+    "close": "Жабу",
+    "currency": "₸",
+    "minutes": "минут",
+    "hours": "сағат",
+    "days": "күн",
+    "from": "бастап",
+    "to": "дейін",
+    "all": "Барлығы",
+    "none": "Ешқайсысы",
+    "select": "Таңдау",
+    "required": "Міндетті",
+    "optional": "Қосымша"
+  },
+  "booking": {
+    "title": "Жазылу",
+    "selectService": "Қызметті таңдау",
+    "selectMaster": "Маманды таңдау",
+    "selectDate": "Күнді таңдау",
+    "selectTime": "Уақытты таңдау",
+    "myBookings": "Менің жазылуларым",
+    "newBooking": "Жаңа жазылу",
+    "confirmBooking": "Жазылуды растау",
+    "cancelBooking": "Жазылуды болдырмау",
+    "rescheduleBooking": "Уақытты ауыстыру",
+    "bookingDetails": "Жазылу мәліметтері",
+    "bookingConfirmed": "Жазылу расталды",
+    "bookingCancelled": "Жазылу болдырмады",
+    "services": "Қызметтер",
+    "masters": "Мамандар",
+    "calendar": "Күнтізбе",
+    "selected": "Таңдалған",
+    "service": "Қызмет",
+    "master": "Маман",
+    "date": "Күні",
+    "time": "Уақыты",
+    "duration": "Ұзақтығы",
+    "price": "Бағасы",
+    "availableSlots": "Бос уақыт",
+    "noSlotsAvailable": "Бос уақыт жоқ",
+    "filters": {
+      "date": "Күні бойынша",
+      "master": "Маман бойынша",
+      "service": "Қызмет бойынша",
+      "price": "Баға бойынша"
+    },
+    "status": {
+      "pending": "Күтуде",
+      "confirmed": "Расталған",
+      "completed": "Аяқталған",
+      "cancelled": "Болдырмаған",
+      "no_show": "Келмеген"
+    }
+  },
+  "auth": {
+    "login": "Жүйеге кіру",
+    "register": "Тіркелу",
+    "email": "Email",
+    "phone": "Телефон",
+    "password": "Құпия сөз",
+    "confirmPassword": "Құпия сөзді растау",
+    "firstName": "Аты",
+    "lastName": "Тегі",
+    "forgotPassword": "Құпия сөзді ұмыттыңыз ба?",
+    "resetPassword": "Құпия сөзді қалпына келтіру",
+    "rememberMe": "Мені есте сақта",
+    "loginSuccess": "Сәтті кірдіңіз",
+    "loginError": "Кіру қатесі",
+    "registerSuccess": "Сәтті тіркелдіңіз",
+    "registerError": "Тіркелу қатесі",
+    "logoutSuccess": "Жүйеден шықтыңыз",
+    "invalidCredentials": "Email немесе құпия сөз қате",
+    "accountCreated": "Аккаунт құрылды",
+    "emailAlreadyExists": "Бұл email тіркелген",
+    "weakPassword": "Құпия сөз тым қарапайым",
+    "passwordsDontMatch": "Құпия сөздер сәйкес келмейді"
+  },
+  "owner": {
+    "dashboard": {
+      "title": "Иесінің басқару панелі",
+      "overview": "Жалпы шолу",
+      "todayBookings": "Бүгінгі жазылулар",
+      "weekRevenue": "Апталық табыс",
+      "totalClients": "Барлық клиенттер",
+      "activeMasters": "Белсенді мамандар"
+    },
+    "tabs": {
+      "masters": "Мамандар",
+      "services": "Қызметтер",
+      "bookings": "Жазылулар",
+      "permissions": "Рұқсаттар",
+      "discounts": "Жеңілдіктер",
+      "clients": "Клиенттер",
+      "analytics": "Аналитика",
+      "theme": "Дизайн"
+    },
+    "masters": {
+      "title": "Мамандарды басқару",
+      "addMaster": "Маман қосу",
+      "editMaster": "Маманды өзгерту",
+      "deleteMaster": "Маманды жою",
+      "assignServices": "Қызметтерді тағайындау",
+      "permissions": "Рұқсаттар",
+      "schedule": "Кесте",
+      "commission": "Комиссия",
+      "visibility": "Көрінушілік",
+      "active": "Белсенді",
+      "inactive": "Белсенді емес",
+      "totalMasters": "Барлық мамандар",
+      "servicesAssigned": "Тағайындалған қызметтер"
+    },
+    "permissions": {
+      "title": "Рұқсаттарды басқару",
+      "requests": "Сұраулар",
+      "granted": "Берілген",
+      "pending": "Күтуде",
+      "rejected": "Қабылданбаған",
+      "approve": "Мақұлдау",
+      "reject": "Қабылдамау",
+      "revoke": "Қайтару",
+      "requestedBy": "Сұраған",
+      "requestDate": "Сұрау күні",
+      "reason": "Себебі",
+      "reviewNotes": "Пікір"
+    },
+    "services": {
+      "title": "Қызметтерді басқару",
+      "addService": "Қызмет қосу",
+      "editService": "Қызметті өзгерту",
+      "deleteService": "Қызметті жою",
+      "categories": "Категориялар",
+      "basePrice": "Базалық баға",
+      "duration": "Ұзақтығы",
+      "bufferTime": "Үзіліс уақыты"
+    },
+    "discounts": {
+      "title": "Жеңілдіктер",
+      "addDiscount": "Жеңілдік қосу",
+      "code": "Промокод",
+      "type": "Түрі",
+      "value": "Мәні",
+      "validFrom": "Басталуы",
+      "validUntil": "Аяқталуы",
+      "usageLimit": "Пайдалану шегі",
+      "usageCount": "Пайдаланылды",
+      "percentage": "Пайыз",
+      "fixed": "Тұрақты сома"
+    },
+    "theme": {
+      "title": "Дизайнды баптау",
+      "colors": "Түстер",
+      "primaryColor": "Негізгі түс",
+      "secondaryColor": "Қосымша түс",
+      "accentColor": "Акцент түсі",
+      "layout": "Орналасу",
+      "fonts": "Қаріптер",
+      "preview": "Алдын ала қарау",
+      "reset": "Қалпына келтіру",
+      "customCSS": "Өзіндік CSS"
+    }
+  },
+  "master": {
+    "dashboard": {
+      "title": "Маман панелі",
+      "todaySchedule": "Бүгінгі кесте",
+      "upcomingBookings": "Келе жатқан жазылулар",
+      "completedToday": "Бүгін аяқталған",
+      "earnings": "Табыс"
+    },
+    "profile": {
+      "title": "Менің профилім",
+      "bio": "Өзім туралы",
+      "experience": "Тәжірибе",
+      "specialization": "Мамандану",
+      "portfolio": "Портфолио",
+      "instagram": "Instagram",
+      "rating": "Рейтинг"
+    },
+    "services": {
+      "title": "Менің қызметтерім",
+      "assigned": "Тағайындалған",
+      "customPrice": "Өз бағам",
+      "customDuration": "Өз уақытым",
+      "requestService": "Қызмет сұрау"
+    },
+    "schedule": {
+      "title": "Жұмыс кестесі",
+      "workingHours": "Жұмыс уақыты",
+      "breaks": "Үзілістер",
+      "availability": "Қолжетімділік",
+      "vacation": "Демалыс",
+      "dayOff": "Демалыс күні"
+    },
+    "permissions": {
+      "title": "Рұқсаттар",
+      "current": "Ағымдағы рұқсаттар",
+      "request": "Рұқсат сұрау",
+      "requestReason": "Сұрау себебі",
+      "status": "Күйі"
+    },
+    "bookings": {
+      "title": "Менің жазылуларым",
+      "upcoming": "Алдағы",
+      "history": "Тарих",
+      "clientInfo": "Клиент мәліметтері",
+      "notes": "Ескертулер",
+      "addNote": "Ескерту қосу"
+    }
+  },
+  "client": {
+    "profile": {
+      "title": "Менің профилім",
+      "personalInfo": "Жеке мәліметтер",
+      "dateOfBirth": "Туған күні",
+      "gender": "Жынысы",
+      "preferences": "Қалауларым",
+      "loyaltyPoints": "Бонус ұпайлар"
+    },
+    "bookings": {
+      "title": "Менің жазылуларым",
+      "upcoming": "Алдағы",
+      "history": "Өткен",
+      "cancelled": "Болдырмаған",
+      "rebook": "Қайта жазылу",
+      "leaveReview": "Пікір қалдыру"
+    }
+  },
+  "validation": {
+    "required": "Бұл өріс міндетті",
+    "email": "Дұрыс email енгізіңіз",
+    "phone": "Дұрыс телефон нөмірін енгізіңіз",
+    "minLength": "Кемінде {{min}} таңба болуы керек",
+    "maxLength": "{{max}} таңбадан аспауы керек",
+    "passwordMatch": "Құпия сөздер сәйкес келмейді",
+    "invalidDate": "Дұрыс күн емес",
+    "pastDate": "Өткен күнді таңдай алмайсыз",
+    "futureDate": "Тым алыс күн",
+    "invalidTime": "Дұрыс уақыт емес"
+  },
+  "notifications": {
+    "bookingConfirmed": "Сіздің жазылуыңыз расталды",
+    "bookingCancelled": "Жазылу болдырмады",
+    "bookingRescheduled": "Жазылу уақыты өзгертілді",
+    "reminderTitle": "Жазылу еске салу",
+    "reminderBody": "Сізде ертең {{time}} уақытында {{service}} қызметіне жазылу бар",
+    "newBooking": "Жаңа жазылу",
+    "permissionGranted": "Рұқсат берілді",
+    "permissionDenied": "Рұқсат қабылданбады"
+  }
+}

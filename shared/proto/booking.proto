@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package booking;
+
+option go_package = "github.com/jazyl/platform/proto/booking";
+
+import "common.proto";
+
+service BookingService {
+  rpc CheckAvailability(AvailabilityRequest) returns (AvailabilityResponse);
+  rpc CreateBooking(BookingRequest) returns (BookingResponse);
+  rpc UpdateBooking(UpdateBookingRequest) returns (BookingResponse);
+  rpc CancelBooking(CancelBookingRequest) returns (CancelBookingResponse);
+  rpc GetBooking(GetBookingRequest) returns (BookingResponse);
+  rpc SearchBookings(SearchBookingsRequest) returns (SearchBookingsResponse);
+}
+
+message Booking {
+  common.UUID id = 1;
+  common.UUID tenant_id = 2;
+  common.UUID client_id = 3;
+  common.UUID master_id = 4;
+  common.UUID service_id = 5;
+  common.Timestamp booking_date = 6;
+  string start_time = 7;
+  string end_time = 8;
+  int32 duration = 9;
+  BookingStatus status = 10;
+  double price = 11;
+  double discount_amount = 12;
+  double final_price = 13;
+  string notes = 14;
+  string client_notes = 15;
+  string master_notes = 16;
+}
+
+enum BookingStatus {
+  UNKNOWN_STATUS = 0;
+  PENDING = 1;
+  CONFIRMED = 2;
+  COMPLETED = 3;
+  CANCELLED = 4;
+  NO_SHOW = 5;
+}
+
+message AvailabilityRequest {
+  common.Timestamp date = 1;
+  DateRange date_range = 2;
+  repeated common.UUID master_ids = 3;
+  repeated common.UUID service_ids = 4;
+  common.UUID category_id = 5;
+  repeated string time_slots = 6;
+  DurationRange duration = 7;
+  PriceRange price_range = 8;
+  bool available_only = 9;
+}
+
+message DateRange {
+  common.Timestamp start = 1;
+  common.Timestamp end = 2;
+}
+
+message DurationRange {
+  int32 min = 1;
+  int32 max = 2;
+}
+
+message PriceRange {
+  double min = 1;
+  double max = 2;
+}
+
+message AvailabilityResponse {
+  repeated AvailabilitySlot slots = 1;
+}
+
+message AvailabilitySlot {
+  common.UUID master_id = 1;
+  string master_name = 2;
+  common.UUID service_id = 3;
+  string service_name = 4;
+  common.Timestamp date = 5;
+  string start_time = 6;
+  string end_time = 7;
+  bool is_available = 8;
+  double price = 9;
+}
+
+message BookingRequest {
+  common.UUID client_id = 1;
+  common.UUID master_id = 2;
+  common.UUID service_id = 3;
+  common.Timestamp booking_date = 4;
+  string start_time = 5;
+  int32 duration = 6;
+  string notes = 7;
+  common.UUID discount_id = 8;
+}
+
+message BookingResponse {
+  Booking booking = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message UpdateBookingRequest {
+  common.UUID booking_id = 1;
+  common.Timestamp new_date = 2;
+  string new_time = 3;
+  string notes = 4;
+}
+
+message CancelBookingRequest {
+  common.UUID booking_id = 1;
+  string reason = 2;
+  common.UUID cancelled_by = 3;
+}
+
+message CancelBookingResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetBookingRequest {
+  common.UUID booking_id = 1;
+}
+
+message SearchBookingsRequest {
+  common.UUID tenant_id = 1;
+  common.UUID client_id = 2;
+  common.UUID master_id = 3;
+  common.UUID service_id = 4;
+  DateRange date_range = 5;
+  BookingStatus status = 6;
+  common.PageRequest pagination = 7;
+}
+
+message SearchBookingsResponse {
+  repeated Booking bookings = 1;
+  common.PageResponse page_info = 2;
+}

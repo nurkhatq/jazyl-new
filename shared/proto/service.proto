@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package service;
+
+option go_package = "github.com/jazyl/platform/proto/service";
+
+import "common.proto";
+
+service ServiceCatalogService {
+  rpc GetService(GetServiceRequest) returns (ServiceResponse);
+  rpc GetServices(GetServicesRequest) returns (ServicesResponse);
+  rpc GetServiceMasters(GetServiceMastersRequest) returns (ServiceMastersResponse);
+  rpc GetServiceCategories(GetCategoriesRequest) returns (CategoriesResponse);
+}
+
+message Service {
+  common.UUID id = 1;
+  common.UUID tenant_id = 2;
+  common.UUID category_id = 3;
+  common.LocalizedString name = 4;
+  common.LocalizedString description = 5;
+  double base_price = 6;
+  int32 base_duration = 7;
+  int32 buffer_time = 8;
+  bool is_active = 9;
+  bool requires_deposit = 10;
+  double deposit_amount = 11;
+}
+
+message ServiceCategory {
+  common.UUID id = 1;
+  common.UUID tenant_id = 2;
+  common.LocalizedString name = 3;
+  common.LocalizedString description = 4;
+  string icon = 5;
+  int32 display_order = 6;
+  bool is_active = 7;
+}
+
+message GetServiceRequest {
+  common.UUID service_id = 1;
+}
+
+message ServiceResponse {
+  Service service = 1;
+}
+
+message GetServicesRequest {
+  common.UUID tenant_id = 1;
+  common.UUID category_id = 2;
+  bool active_only = 3;
+  common.PageRequest pagination = 4;
+}
+
+message ServicesResponse {
+  repeated Service services = 1;
+  common.PageResponse page_info = 2;
+}
+
+message GetServiceMastersRequest {
+  common.UUID service_id = 1;
+  bool active_only = 2;
+}
+
+message ServiceMastersResponse {
+  repeated MasterInfo masters = 1;
+}
+
+message MasterInfo {
+  common.UUID id = 1;
+  string display_name = 2;
+  double rating = 3;
+  double custom_price = 4;
+  int32 custom_duration = 5;
+  string experience_level = 6;
+}
+
+message GetCategoriesRequest {
+  common.UUID tenant_id = 1;
+  bool active_only = 2;
+}
+
+message CategoriesResponse {
+  repeated ServiceCategory categories = 1;
+}

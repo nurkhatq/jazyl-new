@@ -1,0 +1,281 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "masters": "Masters",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile",
+    "dashboard": "Dashboard"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "actions": "Actions",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "currency": "₸",
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days",
+    "from": "from",
+    "to": "to",
+    "all": "All",
+    "none": "None",
+    "select": "Select",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "booking": {
+    "title": "Booking",
+    "selectService": "Select Service",
+    "selectMaster": "Select Master",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "myBookings": "My Bookings",
+    "newBooking": "New Booking",
+    "confirmBooking": "Confirm Booking",
+    "cancelBooking": "Cancel Booking",
+    "rescheduleBooking": "Reschedule Booking",
+    "bookingDetails": "Booking Details",
+    "bookingConfirmed": "Booking Confirmed",
+    "bookingCancelled": "Booking Cancelled",
+    "services": "Services",
+    "masters": "Masters",
+    "calendar": "Calendar",
+    "selected": "Selected",
+    "service": "Service",
+    "master": "Master",
+    "date": "Date",
+    "time": "Time",
+    "duration": "Duration",
+    "price": "Price",
+    "availableSlots": "Available Slots",
+    "noSlotsAvailable": "No slots available",
+    "filters": {
+      "date": "By Date",
+      "master": "By Master",
+      "service": "By Service",
+      "price": "By Price"
+    },
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No Show"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Sign Up",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "forgotPassword": "Forgot Password?",
+    "resetPassword": "Reset Password",
+    "rememberMe": "Remember Me",
+    "loginSuccess": "Successfully logged in",
+    "loginError": "Login error",
+    "registerSuccess": "Successfully registered",
+    "registerError": "Registration error",
+    "logoutSuccess": "Successfully logged out",
+    "invalidCredentials": "Invalid email or password",
+    "accountCreated": "Account created",
+    "emailAlreadyExists": "Email already registered",
+    "weakPassword": "Password is too weak",
+    "passwordsDontMatch": "Passwords don't match"
+  },
+  "owner": {
+    "dashboard": {
+      "title": "Owner Dashboard",
+      "overview": "Overview",
+      "todayBookings": "Today's Bookings",
+      "weekRevenue": "Week Revenue",
+      "totalClients": "Total Clients",
+      "activeMasters": "Active Masters"
+    },
+    "tabs": {
+      "masters": "Masters",
+      "services": "Services",
+      "bookings": "Bookings",
+      "permissions": "Permissions",
+      "discounts": "Discounts",
+      "clients": "Clients",
+      "analytics": "Analytics",
+      "theme": "Theme"
+    },
+    "masters": {
+      "title": "Masters Management",
+      "addMaster": "Add Master",
+      "editMaster": "Edit Master",
+      "deleteMaster": "Delete Master",
+      "assignServices": "Assign Services",
+      "permissions": "Permissions",
+      "schedule": "Schedule",
+      "commission": "Commission",
+      "visibility": "Visibility",
+      "active": "Active",
+      "inactive": "Inactive",
+      "totalMasters": "Total Masters",
+      "servicesAssigned": "Services Assigned"
+    },
+    "permissions": {
+      "title": "Permissions Management",
+      "requests": "Requests",
+      "granted": "Granted",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "approve": "Approve",
+      "reject": "Reject",
+      "revoke": "Revoke",
+      "requestedBy": "Requested By",
+      "requestDate": "Request Date",
+      "reason": "Reason",
+      "reviewNotes": "Review Notes"
+    },
+    "services": {
+      "title": "Services Management",
+      "addService": "Add Service",
+      "editService": "Edit Service",
+      "deleteService": "Delete Service",
+      "categories": "Categories",
+      "basePrice": "Base Price",
+      "duration": "Duration",
+      "bufferTime": "Buffer Time"
+    },
+    "discounts": {
+      "title": "Discounts",
+      "addDiscount": "Add Discount",
+      "code": "Promo Code",
+      "type": "Type",
+      "value": "Value",
+      "validFrom": "Valid From",
+      "validUntil": "Valid Until",
+      "usageLimit": "Usage Limit",
+      "usageCount": "Usage Count",
+      "percentage": "Percentage",
+      "fixed": "Fixed Amount"
+    },
+    "theme": {
+      "title": "Theme Customization",
+      "colors": "Colors",
+      "primaryColor": "Primary Color",
+      "secondaryColor": "Secondary Color",
+      "accentColor": "Accent Color",
+      "layout": "Layout",
+      "fonts": "Fonts",
+      "preview": "Preview",
+      "reset": "Reset",
+      "customCSS": "Custom CSS"
+    }
+  },
+  "master": {
+    "dashboard": {
+      "title": "Master Dashboard",
+      "todaySchedule": "Today's Schedule",
+      "upcomingBookings": "Upcoming Bookings",
+      "completedToday": "Completed Today",
+      "earnings": "Earnings"
+    },
+    "profile": {
+      "title": "My Profile",
+      "bio": "Bio",
+      "experience": "Experience",
+      "specialization": "Specialization",
+      "portfolio": "Portfolio",
+      "instagram": "Instagram",
+      "rating": "Rating"
+    },
+    "services": {
+      "title": "My Services",
+      "assigned": "Assigned",
+      "customPrice": "Custom Price",
+      "customDuration": "Custom Duration",
+      "requestService": "Request Service"
+    },
+    "schedule": {
+      "title": "Work Schedule",
+      "workingHours": "Working Hours",
+      "breaks": "Breaks",
+      "availability": "Availability",
+      "vacation": "Vacation",
+      "dayOff": "Day Off"
+    },
+    "permissions": {
+      "title": "Permissions",
+      "current": "Current Permissions",
+      "request": "Request Permission",
+      "requestReason": "Request Reason",
+      "status": "Status"
+    },
+    "bookings": {
+      "title": "My Bookings",
+      "upcoming": "Upcoming",
+      "history": "History",
+      "clientInfo": "Client Info",
+      "notes": "Notes",
+      "addNote": "Add Note"
+    }
+  },
+  "client": {
+    "profile": {
+      "title": "My Profile",
+      "personalInfo": "Personal Information",
+      "dateOfBirth": "Date of Birth",
+      "gender": "Gender",
+      "preferences": "Preferences",
+      "loyaltyPoints": "Loyalty Points"
+    },
+    "bookings": {
+      "title": "My Bookings",
+      "upcoming": "Upcoming",
+      "history": "History",
+      "cancelled": "Cancelled",
+      "rebook": "Rebook",
+      "leaveReview": "Leave Review"
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email",
+    "phone": "Enter a valid phone number",
+    "minLength": "Minimum {{min}} characters",
+    "maxLength": "Maximum {{max}} characters",
+    "passwordMatch": "Passwords don't match",
+    "invalidDate": "Invalid date",
+    "pastDate": "Cannot select past date",
+    "futureDate": "Date too far in future",
+    "invalidTime": "Invalid time"
+  },
+  "notifications": {
+    "bookingConfirmed": "Your booking has been confirmed",
+    "bookingCancelled": "Booking cancelled",
+    "bookingRescheduled": "Booking rescheduled",
+    "reminderTitle": "Booking Reminder",
+    "reminderBody": "You have a booking for {{service}} tomorrow at {{time}}",
+    "newBooking": "New Booking",
+    "permissionGranted": "Permission Granted",
+    "permissionDenied": "Permission Denied"
+  }
+}

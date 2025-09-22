@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "github.com/jazyl/platform/proto/auth";
+
+import "common.proto";
+
+service AuthService {
+  rpc ValidateToken(TokenRequest) returns (UserResponse);
+  rpc CheckPermission(PermissionRequest) returns (PermissionResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (TokenResponse);
+  rpc GetUser(GetUserRequest) returns (UserResponse);
+}
+
+message TokenRequest {
+  string token = 1;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message TokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+message UserResponse {
+  common.UUID id = 1;
+  string email = 2;
+  string phone = 3;
+  UserRole role = 4;
+  common.UUID tenant_id = 5;
+  string first_name = 6;
+  string last_name = 7;
+  bool is_active = 8;
+}
+
+message PermissionRequest {
+  common.UUID user_id = 1;
+  string permission = 2;
+  common.UUID resource_id = 3;
+}
+
+message PermissionResponse {
+  bool allowed = 1;
+  string reason = 2;
+}
+
+message GetUserRequest {
+  common.UUID user_id = 1;
+}
+
+enum UserRole {
+  UNKNOWN = 0;
+  SUPER_ADMIN = 1;
+  OWNER = 2;
+  MASTER = 3;
+  CLIENT = 4;
+}

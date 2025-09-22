@@ -1,0 +1,144 @@
+syntax = "proto3";
+
+package master;
+
+option go_package = "github.com/jazyl/platform/proto/master";
+
+import "common.proto";
+
+service MasterService {
+  rpc GetMasterAvailability(AvailabilityRequest) returns (AvailabilityResponse);
+  rpc AssignServices(AssignServicesRequest) returns (AssignServicesResponse);
+  rpc RequestPermission(PermissionRequest) returns (PermissionRequestResponse);
+  rpc GetMasterServices(GetMasterServicesRequest) returns (MasterServicesResponse);
+  rpc CheckMasterPermission(CheckPermissionRequest) returns (CheckPermissionResponse);
+  rpc GetMasterSchedule(GetScheduleRequest) returns (ScheduleResponse);
+}
+
+message Master {
+  common.UUID id = 1;
+  common.UUID user_id = 2;
+  common.UUID tenant_id = 3;
+  string display_name = 4;
+  string bio = 5;
+  string specialization = 6;
+  int32 years_experience = 7;
+  double rating = 8;
+  int32 total_reviews = 9;
+  bool is_active = 10;
+  bool is_visible = 11;
+  double commission_rate = 12;
+}
+
+message MasterService {
+  common.UUID id = 1;
+  common.UUID master_id = 2;
+  common.UUID service_id = 3;
+  common.LocalizedString service_name = 4;
+  bool is_active = 5;
+  double custom_price = 6;
+  int32 custom_duration = 7;
+  string experience_level = 8;
+  repeated string portfolio_images = 9;
+}
+
+message AvailabilityRequest {
+  common.UUID master_id = 1;
+  common.UUID service_id = 2;
+  common.Timestamp start_date = 3;
+  common.Timestamp end_date = 4;
+  int32 duration = 5;
+}
+
+message AvailabilityResponse {
+  common.UUID master_id = 1;
+  string master_name = 2;
+  common.UUID service_id = 3;
+  string service_name = 4;
+  repeated TimeSlot available_slots = 5;
+}
+
+message TimeSlot {
+  common.Timestamp date = 1;
+  string start_time = 2;
+  string end_time = 3;
+  bool is_available = 4;
+}
+
+message AssignServicesRequest {
+  common.UUID master_id = 1;
+  repeated ServiceAssignment assignments = 2;
+}
+
+message ServiceAssignment {
+  common.UUID service_id = 1;
+  double custom_price = 2;
+  int32 custom_duration = 3;
+  string experience_level = 4;
+  repeated string portfolio_images = 5;
+}
+
+message AssignServicesResponse {
+  bool success = 1;
+  repeated MasterService assigned_services = 2;
+  string message = 3;
+}
+
+message PermissionRequest {
+  common.UUID master_id = 1;
+  string permission = 2;
+  string request_reason = 3;
+}
+
+message PermissionRequestResponse {
+  common.UUID id = 1;
+  common.UUID master_id = 2;
+  string permission = 3;
+  string request_reason = 4;
+  PermissionRequestStatus status = 5;
+  common.Timestamp requested_at = 6;
+}
+
+enum PermissionRequestStatus {
+  PENDING = 0;
+  APPROVED = 1;
+  REJECTED = 2;
+}
+
+message GetMasterServicesRequest {
+  common.UUID master_id = 1;
+  bool active_only = 2;
+}
+
+message MasterServicesResponse {
+  repeated MasterService services = 1;
+}
+
+message CheckPermissionRequest {
+  common.UUID master_id = 1;
+  string permission = 2;
+}
+
+message CheckPermissionResponse {
+  bool has_permission = 1;
+  string granted_by = 2;
+  common.Timestamp granted_at = 3;
+  common.Timestamp expires_at = 4;
+}
+
+message GetScheduleRequest {
+  common.UUID master_id = 1;
+}
+
+message ScheduleResponse {
+  repeated DaySchedule schedules = 1;
+}
+
+message DaySchedule {
+  int32 day_of_week = 1;
+  string start_time = 2;
+  string end_time = 3;
+  bool is_working = 4;
+  string break_start = 5;
+  string break_end = 6;
+}
