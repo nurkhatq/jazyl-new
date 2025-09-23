@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package master;
 
-option go_package = "github.com/jazyl-new/platform/shared/proto/master";
+option go_package = "github.com/jazyl-new/shared/proto/master";
 
 import "common.proto";
 
@@ -30,7 +30,7 @@ message Master {
   double commission_rate = 12;
 }
 
-message MasterService {
+message MasterServiceAssignment {
   common.UUID id = 1;
   common.UUID master_id = 2;
   common.UUID service_id = 3;
@@ -80,7 +80,7 @@ message ServiceAssignment {
 
 message AssignServicesResponse {
   bool success = 1;
-  repeated MasterService assigned_services = 2;
+  repeated MasterServiceAssignment assigned_services = 2;
   string message = 3;
 }
 
@@ -111,7 +111,7 @@ message GetMasterServicesRequest {
 }
 
 message MasterServicesResponse {
-  repeated MasterService services = 1;
+  repeated MasterServiceAssignment services = 1;
 }
 
 message CheckPermissionRequest {

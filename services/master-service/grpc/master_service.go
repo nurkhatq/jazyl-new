@@ -89,9 +89,9 @@ func (s *MasterServer) AssignServices(ctx context.Context, req *master.AssignSer
 		return nil, status.Error(codes.Internal, "failed to assign services")
 	}
 
-	assignedServices := make([]*master.MasterService, len(masterServices))
+	assignedServices := make([]*master.MasterServiceAssignment, len(masterServices))
 	for i, ms := range masterServices {
-		assignedServices[i] = &master.MasterService{
+		assignedServices[i] = &master.MasterServiceAssignment{
 			Id:              &common.UUID{Value: ms.ID},
 			MasterId:        &common.UUID{Value: ms.MasterID},
 			ServiceId:       &common.UUID{Value: ms.ServiceID},
@@ -147,9 +147,9 @@ func (s *MasterServer) GetMasterServices(ctx context.Context, req *master.GetMas
 		return nil, status.Error(codes.Internal, "failed to get master services")
 	}
 
-	services := make([]*master.MasterService, len(masterServices))
+	services := make([]*master.MasterServiceAssignment, len(masterServices))
 	for i, ms := range masterServices {
-		services[i] = &master.MasterService{
+		services[i] = &master.MasterServiceAssignment{
 			Id:              &common.UUID{Value: ms.ID},
 			MasterId:        &common.UUID{Value: ms.MasterID},
 			ServiceId:       &common.UUID{Value: ms.ServiceID},

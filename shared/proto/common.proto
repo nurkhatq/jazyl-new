@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package common;
 
-option go_package = "github.com/jazyl-new/platform/shared/proto/common";
+option go_package = "github.com/jazyl-new/shared/proto/common";
 
 // Common message types used across services
 message UUID {
