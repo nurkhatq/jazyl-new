@@ -18,6 +18,7 @@ import {
   TrashIcon, 
   SettingsIcon, 
   CalendarIcon,
+  UserIcon,
   StarIcon,
   CheckCircleIcon,
   XCircleIcon
@@ -83,8 +84,8 @@ export default function MastersManagement() {
     try {
       const assignments = serviceIds.map(serviceId => ({
         serviceId,
-        customPrice: null,
-        customDuration: null
+        customPrice: undefined,
+        customDuration: undefined
       }))
       
       await apiClient.assignServicesToMaster(masterId, assignments)
@@ -289,11 +290,13 @@ export default function MastersManagement() {
               {t('owner.masters.assignServices')} - {selectedMaster?.displayName}
             </DialogTitle>
           </DialogHeader>
-          <ServiceAssignmentForm
-            master={selectedMaster}
-            services={services}
-            onSave={handleAssignServices}
-          />
+          {selectedMaster && (
+            <ServiceAssignmentForm
+              master={selectedMaster}
+              services={services}
+              onSave={(serviceIds) => handleAssignServices(selectedMaster.id, serviceIds)}
+            />
+          )}
         </DialogContent>
       </Dialog>
 
@@ -305,20 +308,22 @@ export default function MastersManagement() {
               {t('owner.masters.permissions')} - {selectedMaster?.displayName}
             </DialogTitle>
           </DialogHeader>
-          <PermissionManagementForm
-            master={selectedMaster}
-            onSave={(permissions) => {
-              // Handle permission update
-              setIsPermissionModalOpen(false)
-            }}
-          />
+          {selectedMaster && (
+            <PermissionManagementForm
+              master={selectedMaster}
+              onSave={(permissions: string[]) => {
+                // Handle permission update
+                setIsPermissionModalOpen(false)
+              }}
+            />
+          )}
         </DialogContent>
       </Dialog>
     </div>
   )
 }
 
-function ServiceAssignmentForm({ master, services, onSave }) {
+function ServiceAssignmentForm({ master, services, onSave }: { master: Master; services: Service[]; onSave: (serviceIds: string[]) => void }) {
   const { t, i18n } = useTranslation()
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [masterServices, setMasterServices] = useState<MasterService[]>([])
@@ -350,14 +355,14 @@ function ServiceAssignmentForm({ master, services, onSave }) {
 
   const handleSave = () => {
     if (master) {
-      onSave(master.id, selectedServices)
+      onSave(selectedServices)
     }
   }
 
   return (
     <div className="space-y-4">
       <div className="max-h-96 overflow-y-auto space-y-2">
-        {services.map(service => {
+        {services.map((service: Service) => {
           const isAssigned = selectedServices.includes(service.id)
           const masterService = masterServices.find(ms => ms.serviceId === service.id)
           
@@ -379,7 +384,7 @@ function ServiceAssignmentForm({ master, services, onSave }) {
                       className="h-4 w-4"
                     />
                     <div>
-                      <div className="font-medium">{service.name[i18n.language]}</div>
+                      <div className="font-medium">{service.name[i18n.language as keyof typeof service.name] || service.name.en}</div>
                       <div className="text-sm text-gray-500">
                         {service.basePrice} {t('common.currency')} • {service.baseDuration} {t('common.minutes')}
                       </div>
@@ -414,7 +419,7 @@ function ServiceAssignmentForm({ master, services, onSave }) {
 }
 
 // Permission Management Component
-function PermissionManagementForm({ master, onSave }) {
+function PermissionManagementForm({ master, onSave }: { master: Master; onSave: (permissions: string[]) => void }) {
   const { t } = useTranslation()
   const [permissions, setPermissions] = useState<Record<string, boolean>>({})
 
@@ -470,7 +475,7 @@ function PermissionManagementForm({ master, onSave }) {
   }
 
   const handleSave = () => {
-    onSave(permissions)
+    onSave(Object.keys(permissions).filter(key => permissions[key]))
   }
 
   return (

@@ -1,5 +1,46 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
 import { getSession, refreshToken } from '@/lib/auth'
+import { 
+  Master, 
+  Service, 
+  Booking, 
+  Tenant, 
+  TenantTheme,
+  AvailabilitySlot,
+  BookingFilters as IBookingFilters,
+  AuthResponse,
+  LoginData,
+  RegisterData,
+  MasterFilters,
+  MasterService,
+  AvailabilityParams,
+  AvailabilityResponse,
+  ServiceAssignment,
+  PermissionUpdate,
+  PermissionRequest,
+  PermissionRequestResponse,
+  ServiceFilters,
+  BookingAvailability,
+  BookingSearchParams,
+  BookingSearchResult,
+  CreateBookingData,
+  BookingListParams,
+  UpdateBookingData,
+  RescheduleData,
+  AnalyticsParams,
+  AnalyticsOverview,
+  BookingAnalytics,
+  RevenueAnalytics,
+  CreateServiceData,
+  UpdateServiceData,
+  DiscountFilters,
+  Discount,
+  CreateDiscountData,
+  UpdateDiscountData,
+  PermissionRequestFilters,
+  ClientFilters,
+  Client
+} from '@/lib/types'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 
@@ -86,6 +127,15 @@ class ApiClient {
     const response = await this.client.get(`/masters/${id}`)
     return response.data
   }
+
+  async updateMaster(id: string, data: Partial<Master>): Promise<Master> {
+    const response = await this.client.put(`/masters/${id}`, data)
+    return response.data
+  }
+
+  async deleteMaster(id: string): Promise<void> {
+    await this.client.delete(`/masters/${id}`)
+  }
   
   async getMasterServices(id: string): Promise<MasterService[]> {
     const response = await this.client.get(`/masters/${id}/services`)
@@ -128,7 +178,7 @@ class ApiClient {
   }
   
   // Booking endpoints
-  async getBookingAvailability(params: BookingFilters): Promise<BookingAvailability[]> {
+  async getBookingAvailability(params: IBookingFilters): Promise<BookingAvailability[]> {
     const response = await this.client.get('/bookings/availability', { params })
     return response.data
   }
@@ -200,6 +250,82 @@ class ApiClient {
   
   async getRevenueAnalytics(params?: AnalyticsParams): Promise<RevenueAnalytics> {
     const response = await this.client.get('/analytics/revenue', { params })
+    return response.data
+  }
+
+  // Service Management endpoints
+  async createService(data: CreateServiceData): Promise<Service> {
+    const response = await this.client.post('/services', data)
+    return response.data
+  }
+
+  async updateService(id: string, data: UpdateServiceData): Promise<Service> {
+    const response = await this.client.put(`/services/${id}`, data)
+    return response.data
+  }
+
+  async deleteService(id: string): Promise<void> {
+    await this.client.delete(`/services/${id}`)
+  }
+
+  // Booking Management endpoints
+  async updateBookingStatus(id: string, status: string): Promise<void> {
+    await this.client.patch(`/bookings/${id}/status`, { status })
+  }
+
+  // Discount Management endpoints
+  async getDiscounts(params?: DiscountFilters): Promise<Discount[]> {
+    const response = await this.client.get('/discounts', { params })
+    return response.data
+  }
+
+  async createDiscount(data: CreateDiscountData): Promise<Discount> {
+    const response = await this.client.post('/discounts', data)
+    return response.data
+  }
+
+  async updateDiscount(id: string, data: UpdateDiscountData): Promise<Discount> {
+    const response = await this.client.put(`/discounts/${id}`, data)
+    return response.data
+  }
+
+  async deleteDiscount(id: string): Promise<void> {
+    await this.client.delete(`/discounts/${id}`)
+  }
+
+  // Permission Management endpoints
+  async getPermissionRequests(params?: PermissionRequestFilters): Promise<PermissionRequest[]> {
+    const response = await this.client.get('/permission-requests', { params })
+    return response.data
+  }
+
+  async approvePermissionRequest(id: string, notes?: string): Promise<void> {
+    await this.client.patch(`/permission-requests/${id}/approve`, { notes })
+  }
+
+  async rejectPermissionRequest(id: string, notes?: string): Promise<void> {
+    await this.client.patch(`/permission-requests/${id}/reject`, { notes })
+  }
+
+  // Client Management endpoints
+  async getClients(params?: ClientFilters): Promise<Client[]> {
+    const response = await this.client.get('/clients', { params })
+    return response.data
+  }
+
+  async getClient(id: string): Promise<Client> {
+    const response = await this.client.get(`/clients/${id}`)
+    return response.data
+  }
+
+  // Theme Management endpoints
+  async getTheme(): Promise<TenantTheme> {
+    const response = await this.client.get('/themes')
+    return response.data
+  }
+
+  async saveTheme(theme: TenantTheme): Promise<TenantTheme> {
+    const response = await this.client.put('/themes', theme)
     return response.data
   }
 }

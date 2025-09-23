@@ -101,10 +101,8 @@ export default function BookingFilters({ filters, masters, services, onChange }:
               {t('booking.filters.date')}
             </label>
             <Calendar
-              mode="single"
-              selected={localFilters.date ? new Date(localFilters.date) : undefined}
-              onSelect={handleDateSelect}
-              disabled={(date) => date < new Date()}
+              value={localFilters.date ? new Date(localFilters.date) : undefined}
+              onChange={handleDateSelect}
               className="rounded-md border"
             />
           </div>
@@ -148,7 +146,7 @@ export default function BookingFilters({ filters, masters, services, onChange }:
                     onChange={() => handleServiceSelect(service.id)}
                     className="rounded border-gray-300"
                   />
-                  <span className="text-sm">{service.name[i18n.language]}</span>
+                  <span className="text-sm">{service.name[i18n.language as keyof typeof service.name] || service.name.en}</span>
                   <span className="text-xs text-gray-500">
                     {service.basePrice} {t('common.currency')}
                   </span>

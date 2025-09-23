@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from 'react'
 import { useTranslation } from '@/lib/i18n/client'
 import { apiClient } from '@/lib/api/client'
-import { Master, Service, BookingFilters, AvailabilitySlot, Tenant } from '@/lib/types'
+import { Master, Service, BookingFilters as IBookingFilters, AvailabilitySlot, Tenant } from '@/lib/types'
 import BookingFilters from '@/components/booking/BookingFilters'
 import MasterCard from '@/components/booking/MasterCard'
 import ServiceCard from '@/components/booking/ServiceCard'
@@ -12,16 +12,17 @@ import BookingCalendar from '@/components/booking/BookingCalendar'
 import BookingModal from '@/components/booking/BookingModal'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import LanguageSelector from '@/components/ui/language-selector'
 
 interface Props {
   tenant: Tenant
 }
 
 export default function PublicBookingPage({ tenant }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [masters, setMasters] = useState<Master[]>([])
   const [services, setServices] = useState<Service[]>([])
-  const [filters, setFilters] = useState<BookingFilters>({})
+  const [filters, setFilters] = useState<IBookingFilters>({})
   const [availability, setAvailability] = useState<AvailabilitySlot[]>([])
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null)
   const [selectedService, setSelectedService] = useState<Service | null>(null)
@@ -70,7 +71,7 @@ export default function PublicBookingPage({ tenant }: Props) {
     }
   }
 
-  const handleFilterChange = (newFilters: BookingFilters) => {
+  const handleFilterChange = (newFilters: IBookingFilters) => {
     setFilters(newFilters)
   }
 
@@ -80,8 +81,11 @@ export default function PublicBookingPage({ tenant }: Props) {
       // Load availability for master + service
       const availability = await apiClient.getMasterAvailability(master.id, {
         serviceId: selectedService.id,
-        startDate: filters.date || new Date().toISOString().split('T')[0],
-        endDate: filters.date || new Date().toISOString().split('T')[0]
+        date: filters.date || new Date().toISOString().split('T')[0],
+        dateRange: { 
+          start: filters.date || new Date().toISOString().split('T')[0],
+          end: filters.date || new Date().toISOString().split('T')[0]
+        }
       })
       setAvailability(availability.availableSlots)
     }
@@ -93,8 +97,11 @@ export default function PublicBookingPage({ tenant }: Props) {
       // Load availability for master + service
       const availability = await apiClient.getMasterAvailability(selectedMaster.id, {
         serviceId: service.id,
-        startDate: filters.date || new Date().toISOString().split('T')[0],
-        endDate: filters.date || new Date().toISOString().split('T')[0]
+        date: filters.date || new Date().toISOString().split('T')[0],
+        dateRange: { 
+          start: filters.date || new Date().toISOString().split('T')[0],
+          end: filters.date || new Date().toISOString().split('T')[0]
+        }
       })
       setAvailability(availability.availableSlots)
     } else {
@@ -164,7 +171,7 @@ export default function PublicBookingPage({ tenant }: Props) {
                 <ServiceCard
                   key={service.id}
                   service={service}
-                  selected={selectedService?.id === service.id}
+                  isSelected={selectedService?.id === service.id}
                   onSelect={() => handleSelectService(service)}
                 />
               ))}
@@ -177,7 +184,7 @@ export default function PublicBookingPage({ tenant }: Props) {
                 <MasterCard
                   key={master.id}
                   master={master}
-                  selected={selectedMaster?.id === master.id}
+                  isSelected={selectedMaster?.id === master.id}
                   onSelect={() => handleSelectMaster(master)}
                 />
               ))}
@@ -186,10 +193,13 @@ export default function PublicBookingPage({ tenant }: Props) {
 
           <TabsContent value="calendar">
             <BookingCalendar
-              availability={availability}
-              selectedMaster={selectedMaster}
-              selectedService={selectedService}
-              onSelectSlot={handleSelectSlot}
+              availabilitySlots={availability}
+              selectedDate={selectedSlot ? new Date(selectedSlot.date) : undefined}
+              onDateSelect={(date) => {
+                // Handle date selection
+                console.log('Date selected:', date)
+              }}
+              onSlotSelect={handleSelectSlot}
             />
           </TabsContent>
         </Tabs>
@@ -202,7 +212,7 @@ export default function PublicBookingPage({ tenant }: Props) {
               {selectedService && (
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600">{t('booking.service')}:</span>
-                  <span className="font-medium">{selectedService.name[i18n.language]}</span>
+                  <span className="font-medium">{selectedService.name[i18n.language as keyof typeof selectedService.name] || selectedService.name.en}</span>
                 </div>
               )}
               {selectedMaster && (
@@ -221,10 +231,10 @@ export default function PublicBookingPage({ tenant }: Props) {
         <BookingModal
           isOpen={isBookingModalOpen}
           onClose={() => setIsBookingModalOpen(false)}
+          onConfirm={handleBookingComplete}
           master={selectedMaster}
           service={selectedService}
           slot={selectedSlot}
-          onComplete={handleBookingComplete}
         />
       )}
     </div>
