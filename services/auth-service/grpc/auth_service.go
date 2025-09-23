@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"../../shared/proto/auth"
-	"../../shared/proto/common"
-	"../handlers"
-	"../models"
+	"github.com/jazyl-new/shared/proto/auth"
+	"github.com/jazyl-new/shared/proto/common"
+	"github.com/jazyl/auth-service/handlers"
+	"github.com/jazyl/auth-service/models"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

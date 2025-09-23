@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"../../shared/proto/booking"
-	"../../shared/proto/common"
-	"../handlers"
-	"../models"
+	"github.com/jazyl-new/shared/proto/booking"
+	"github.com/jazyl-new/shared/proto/common"
+	"github.com/jazyl/booking-service/handlers"
+	"github.com/jazyl/booking-service/models"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

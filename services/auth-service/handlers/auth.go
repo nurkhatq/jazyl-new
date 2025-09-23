@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"../models"
+	"github.com/jazyl/auth-service/models"
 	"golang.org/x/crypto/bcrypt"
 )
 

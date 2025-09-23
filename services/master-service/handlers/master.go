@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"../models"
+	"github.com/jazyl/master-service/models"
 )
 
 type MasterHandler struct {
