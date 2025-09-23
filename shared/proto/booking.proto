@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package booking;
 
-option go_package = "github.com/jazyl/platform/proto/booking";
+option go_package = "github.com/jazyl-new/platform/shared/proto/booking";
 
 import "common.proto";
 

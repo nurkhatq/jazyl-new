@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/jazyl/platform/services/booking-service/models"
+	"../models"
 )
 
 type BookingHandler struct {

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package master;
 
-option go_package = "github.com/jazyl/platform/proto/master";
+option go_package = "github.com/jazyl-new/platform/shared/proto/master";
 
 import "common.proto";
 
