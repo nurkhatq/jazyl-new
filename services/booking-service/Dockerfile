@@ -3,6 +3,7 @@ FROM golang:1.23-alpine AS builder
 WORKDIR /app
 COPY go.mod ./
 COPY go.sum* ./
+COPY ../../shared/proto ./shared/proto
 RUN go mod download
 
 COPY . .

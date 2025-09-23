@@ -50,4 +50,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/jazyl-new/shared/proto => ../../shared/proto/github.com/jazyl-new/shared/proto
+replace github.com/jazyl-new/shared/proto => ./shared/proto/github.com/jazyl-new/shared/proto
