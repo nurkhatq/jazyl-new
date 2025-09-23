@@ -1,0 +1,187 @@
+<!-- services/notification-service/templates/ru/booking_confirmed.hbs -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись подтверждена</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3B82F6;
+            margin-bottom: 30px;
+        }
+        .logo {
+            max-width: 150px;
+            height: auto;
+        }
+        h1 {
+            color: #3B82F6;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .booking-details {
+            background-color: #F3F4F6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #6B7280;
+        }
+        .detail-value {
+            color: #111827;
+            font-weight: 500;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #3B82F6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #2563EB;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #6B7280;
+            font-size: 14px;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #3B82F6;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            {{#if tenantLogo}}
+            <img src="{{tenantLogo}}" alt="{{tenantName}}" class="logo">
+            {{/if}}
+            <h1>Ваша запись подтверждена! ✅</h1>
+        </div>
+
+        <p>Уважаемый(ая) {{clientName}},</p>
+        
+        <p>Ваша запись в салон {{tenantName}} успешно подтверждена. Ниже приведены детали вашей записи:</p>
+
+        <div class="booking-details">
+            <div class="detail-row">
+                <span class="detail-label">📅 Дата:</span>
+                <span class="detail-value">{{formatDate bookingDate 'DD.MM.YYYY'}}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">⏰ Время:</span>
+                <span class="detail-value">{{bookingTime}}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">✂️ Услуга:</span>
+                <span class="detail-value">{{serviceName}}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">👤 Мастер:</span>
+                <span class="detail-value">{{masterName}}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">⏱️ Длительность:</span>
+                <span class="detail-value">{{duration}} минут</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">💰 Стоимость:</span>
+                <span class="detail-value">{{formatCurrency price 'KZT'}}</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="https://{{domain}}/bookings/{{bookingId}}" class="button">Посмотреть запись</a>
+        </div>
+
+        <h3>📍 Адрес:</h3>
+        <p>{{tenantAddress}}</p>
+
+        <h3>☎️ Контакты:</h3>
+        <p>Телефон: {{tenantPhone}}<br>
+        Email: {{tenantEmail}}</p>
+
+        <h3>⚠️ Важная информация:</h3>
+        <ul>
+            <li>Пожалуйста, приходите вовремя</li>
+            <li>Если не сможете прийти, пожалуйста, предупредите заранее</li>
+            <li>Для отмены записи предупредите минимум за {{cancellationHours}} часов</li>
+        </ul>
+
+        <div class="footer">
+            <p>Спасибо, ждем вас!</p>
+            <p><strong>{{tenantName}}</strong></p>
+            
+            {{#if socialLinks}}
+            <div class="social-links">
+                {{#if socialLinks.instagram}}
+                <a href="{{socialLinks.instagram}}">Instagram</a>
+                {{/if}}
+                {{#if socialLinks.facebook}}
+                <a href="{{socialLinks.facebook}}">Facebook</a>
+                {{/if}}
+                {{#if socialLinks.website}}
+                <a href="{{socialLinks.website}}">Веб-сайт</a>
+                {{/if}}
+            </div>
+            {{/if}}
+            
+            <p style="font-size: 12px; color: #9CA3AF; margin-top: 20px;">
+                Это письмо было отправлено автоматически. Пожалуйста, не отвечайте на него.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
