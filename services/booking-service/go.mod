@@ -12,4 +12,4 @@ require (
     google.golang.org/protobuf v1.32.0
 )
 
-replace github.com/jazyl-new/shared/proto => ../../shared/proto
+replace github.com/jazyl-new/shared/proto => ../../shared/proto/github.com/jazyl-new/shared/proto
