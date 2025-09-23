@@ -71,7 +71,7 @@ print_status "Starting backend services..."
 # Go services
 start_service "auth-service" "services/auth-service" "go run main.go" "8001"
 start_service "booking-service" "services/booking-service" "go run main.go" "8002"
-start_service "master-service" "services/master-service" "go run main.go" "8003"
+start_service "master-service" "services/master-service" "python3 main.py" "8003"
 
 # Python services
 start_service "customization-service" "services/customization-service" "python3 main.py" "8004"
